@@ -38,11 +38,11 @@ const historyData = [
   {
     id: "4",
     year: "2025",
-    title: "A Decade of Devotion",
-    description: "Celebrating 10 years of community service and devotion with the launch of our immersive digital heritage platform.",
+    title: "Vighnraj Mahotsav 2025",
+    description: "In 2025, Vighnraj Mandal celebrated the Ganpati Mahotsav with unprecedented grandeur. The sacred Aagman on 22nd August was marked by a majestic procession accompanied by traditional Dhol-Tasha, vibrant colors, and immense devotion. Thousands of devotees from across Surat gathered to seek blessings from the mesmerizing eco-friendly idol. The entire festival was filled with divine energy, daily Maha-Aartis, cultural performances, and a profound sense of community unity.",
     aagmanDate: "22 August 2025",
-    visarganDate: "02 Sept 2025",
-    url: "https://images.unsplash.com/photo-1582510003544-4d00b7f7415e"
+    visarganDate: "Anant Chaturdashi 2025",
+    url: "https://res.cloudinary.com/upfoblhr/image/upload/v1787777497/ganpati.jpg"
   }
 ];
 
