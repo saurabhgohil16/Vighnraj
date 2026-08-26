@@ -146,12 +146,12 @@ export default function HistoryTimeline({ initialMilestones = MILESTONES }: { in
 
       {/* Timeline Container */}
       <div className="relative w-full max-w-4xl mx-auto">
-        {initialMilestones.map((milestone, index) => (
+        {(initialMilestones || []).map((milestone, index) => (
           <TimelineItem 
-            key={milestone.id} 
+            key={milestone?.id || index} 
             milestone={milestone}
             index={index}
-            isLast={index === initialMilestones.length - 1} 
+            isLast={index === (initialMilestones?.length || 0) - 1} 
             onSelect={setSelectedCard}
           />
         ))}
