@@ -1,6 +1,5 @@
 import HistoryTimeline from "@/components/HistoryTimeline";
 import ElephantBackground from "@/components/ElephantBackground";
-import { getHistoryMilestones } from "@/utils/sanityFetch";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -8,37 +7,55 @@ export const metadata: Metadata = {
   description: "The historical timeline and milestones of the Vighnraj Pandal.",
 };
 
-export default async function HistoryPage() {
-  const milestones = await getHistoryMilestones();
-
-  // Debugging log for terminal: View this in your Next.js server console
-  console.log("--- SANITY HISTORY MILESTONES FETCH ---", JSON.stringify(milestones, null, 2));
-
-  // Fallback UI if data fetch returns empty or fails
-  if (!milestones || milestones.length === 0) {
-    return (
-      <div className="flex flex-col min-h-[100dvh] items-center justify-center bg-transparent text-[#ffcc00] text-center px-4">
-        <h2 className="text-2xl font-bold font-heading">No history found.</h2>
-        <p className="mt-2 text-foreground/80 font-sans">Please check CMS connection and ensure documents are published.</p>
-      </div>
-    );
+const historyData = [
+  {
+    id: "1",
+    year: "2015",
+    title: "Foundation",
+    description: "The Vighnraj Pandal was established by dedicated local community leaders with a vision to unite devotees in grand celebration.",
+    aagmanDate: "17 Sept 2015",
+    visarganDate: "27 Sept 2015",
+    url: "https://images.unsplash.com/photo-1594911772125-07fc7a2d8d9f"
+  },
+  {
+    id: "2",
+    year: "2018",
+    title: "First Maha Aarti",
+    description: "The pandal hosted its first large-scale Maha Aarti, attended by thousands of devotees from neighboring communities.",
+    aagmanDate: "13 Sept 2018",
+    visarganDate: "23 Sept 2018",
+    url: "https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2"
+  },
+  {
+    id: "3",
+    year: "2021",
+    title: "Digital Darshan",
+    description: "Introduced live streaming capabilities to connect with global devotees during unprecedented times, expanding our community.",
+    aagmanDate: "10 Sept 2021",
+    visarganDate: "20 Sept 2021",
+    url: "https://images.unsplash.com/photo-1572949645841-094f3a9c4c94"
+  },
+  {
+    id: "4",
+    year: "2025",
+    title: "A Decade of Devotion",
+    description: "Celebrating 10 years of community service and devotion with the launch of our immersive digital heritage platform.",
+    aagmanDate: "22 August 2025",
+    visarganDate: "02 Sept 2025",
+    url: "https://images.unsplash.com/photo-1582510003544-4d00b7f7415e"
   }
+];
 
-  // Robustly format to match component props
-  const formattedMilestones = milestones.map((item: any) => {
-    // If using cloudinary.asset type, extract nested values if available
-    const publicId = item.publicId || item.image?.public_id || item.imagePublicId || '';
-    const photoUrl = item.url || item.image?.secure_url || item.photoUrl || item.imagePublicId || '';
-
-    return {
-      id: item._id,
-      year: item.year?.toString() || 'Unknown',
-      title: item.title || 'Untitled',
-      description: item.description || '',
-      photoUrl: photoUrl,
-      publicId: publicId
-    };
-  });
+export default function HistoryPage() {
+  const formattedMilestones = historyData.map((item) => ({
+    id: item.id,
+    year: item.year,
+    title: item.title,
+    description: item.description,
+    photoUrl: item.url,
+    aagmanDate: item.aagmanDate,
+    visarganDate: item.visarganDate,
+  }));
 
   return (
     <div className="flex flex-col min-h-[100dvh]">
